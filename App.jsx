@@ -36,8 +36,8 @@ const AuthenticatedApp = () => {
         <Route path="/word-counter" element={<Home initialTab="text" />} />
         <Route path="/impressum" element={<Impressum />} />
         <Route path="/datenschutz" element={<Datenschutz />} />
+        <Route path="*" element={<PageNotFound />} />
       </Route>
-      <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
 };
