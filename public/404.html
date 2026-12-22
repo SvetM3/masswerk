@@ -1,1 +1,380 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="googlebot" content="noindex, nofollow" />
+    <title>404 – Seite nicht gefunden | Maßwerk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --text: #141413;
+        --muted: #65635e;
+        --border: rgba(20, 20, 19, 0.12);
+        --accent: #141413;
+        --accent-text: #f7f5f0;
+      }
 
+      [data-theme="dark"] {
+        --bg: #111110;
+        --surface: #191917;
+        --text: #f3f1ec;
+        --muted: #a19e96;
+        --border: rgba(243, 241, 236, 0.14);
+        --accent: #f3f1ec;
+        --accent-text: #111110;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 28px 24px 64px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 56px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+        font-size: 17px;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: var(--accent);
+        color: var(--accent-text);
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .controls-label {
+        color: var(--muted);
+        margin-right: 2px;
+      }
+
+      .pill-group {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 2px;
+        background: var(--surface);
+      }
+
+      .ctrl {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 5px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+      }
+
+      .ctrl.active {
+        background: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .theme-btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        width: 34px;
+        height: 30px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .code {
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-size: clamp(32px, 5vw, 48px);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+      }
+
+      .lead {
+        margin: 0 0 28px;
+        max-width: 60ch;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .lead code {
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 15px;
+      }
+
+      .cta {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--accent-text);
+        text-decoration: none;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+
+      hr {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin: 48px 0 28px;
+      }
+
+      h2 {
+        margin: 0 0 18px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        display: block;
+        text-decoration: none;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 18px;
+        font-weight: 500;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-1px);
+        border-color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/">
+          <span class="brand-mark">M</span>
+          <span>Maßwerk</span>
+        </a>
+        <div class="controls">
+          <span class="controls-label" id="instant-label">Sofortrechner</span>
+          <div class="pill-group" role="group" aria-label="Language">
+            <button class="ctrl active" id="lang-de" type="button">DE</button>
+            <button class="ctrl" id="lang-en" type="button">EN</button>
+          </div>
+          <button class="theme-btn" id="theme-toggle" type="button" aria-label="Theme">☾</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="code">404</div>
+        <h1 id="title">Diese Seite wurde nicht gefunden</h1>
+        <p class="lead" id="desc"></p>
+        <a class="cta" id="home-btn" href="/">Zur Startseite</a>
+
+        <hr />
+
+        <h2 id="tools-heading">Verfügbare Rechner &amp; Werkzeuge</h2>
+        <div class="grid">
+          <a class="card" id="t-kitchen" href="/kitchen-calculator">Küchen-Rechner</a>
+          <a class="card" id="t-rem" href="/px-to-rem">Pixel in REM</a>
+          <a class="card" id="t-ratio" href="/aspect-ratio">Seitenverhältnis</a>
+          <a class="card" id="t-vat" href="/percentage-vat">Prozent &amp; MwSt.</a>
+          <a class="card" id="t-pass" href="/password-generator">Passwort-Generator</a>
+          <a class="card" id="t-words" href="/word-counter">Wortzähler</a>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const i18n = {
+          de: {
+            docTitle: "404 – Seite nicht gefunden | Maßwerk",
+            instantLabel: "Sofortrechner",
+            title: "Diese Seite wurde nicht gefunden",
+            descPrefix: "Die aufgerufene Adresse ",
+            descSuffix:
+              " existiert auf Maßwerk nicht. Sie können direkt zu einem unserer kostenlosen Rechner wechseln oder zur Startseite zurückkehren.",
+            homeBtn: "Zur Startseite",
+            toolsHeading: "Verfügbare Rechner & Werkzeuge",
+            kitchen: "Küchen-Rechner",
+            rem: "Pixel in REM",
+            ratio: "Seitenverhältnis",
+            vat: "Prozent & MwSt.",
+            pass: "Passwort-Generator",
+            words: "Wortzähler"
+          },
+          en: {
+            docTitle: "404 – Page not found | Maßwerk",
+            instantLabel: "Instant tools",
+            title: "This page could not be found",
+            descPrefix: "The requested address ",
+            descSuffix:
+              " does not exist on Maßwerk. You can jump straight to one of our free calculators or return to the homepage.",
+            homeBtn: "Back to homepage",
+            toolsHeading: "Available calculators & tools",
+            kitchen: "Kitchen Calculator",
+            rem: "PX to REM",
+            ratio: "Aspect Ratio",
+            vat: "Percentage & VAT",
+            pass: "Password Generator",
+            words: "Word Counter"
+          }
+        };
+
+        const rawPath = window.location.pathname || "/";
+        const safePath = rawPath.length > 120 ? rawPath.slice(0, 120) + "…" : rawPath;
+
+        function getStorage(key) {
+          try {
+            return localStorage.getItem(key);
+          } catch (_) {
+            return null;
+          }
+        }
+
+        function setStorage(key, value) {
+          try {
+            localStorage.setItem(key, value);
+          } catch (_) {}
+        }
+
+        const savedTheme = getStorage("masswerk-theme");
+        const prefersDark =
+          window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+
+        const themeBtn = document.getElementById("theme-toggle");
+        function syncThemeIcon() {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          themeBtn.textContent = isDark ? "☀" : "☾";
+        }
+        syncThemeIcon();
+
+        themeBtn.addEventListener("click", function () {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          if (isDark) {
+            document.documentElement.removeAttribute("data-theme");
+            setStorage("masswerk-theme", "light");
+          } else {
+            document.documentElement.setAttribute("data-theme", "dark");
+            setStorage("masswerk-theme", "dark");
+          }
+          syncThemeIcon();
+        });
+
+        const btnDe = document.getElementById("lang-de");
+        const btnEn = document.getElementById("lang-en");
+        const descEl = document.getElementById("desc");
+
+        function renderDescription(prefix, suffix) {
+          descEl.textContent = "";
+          descEl.appendChild(document.createTextNode(prefix));
+          const codeEl = document.createElement("code");
+          codeEl.textContent = safePath;
+          descEl.appendChild(codeEl);
+          descEl.appendChild(document.createTextNode(suffix));
+        }
+
+        function setLang(lang) {
+          const t = i18n[lang] || i18n.de;
+          document.documentElement.lang = lang === "en" ? "en" : "de";
+          document.title = t.docTitle;
+          document.getElementById("instant-label").textContent = t.instantLabel;
+          document.getElementById("title").textContent = t.title;
+          renderDescription(t.descPrefix, t.descSuffix);
+          document.getElementById("home-btn").textContent = t.homeBtn;
+          document.getElementById("tools-heading").textContent = t.toolsHeading;
+          document.getElementById("t-kitchen").textContent = t.kitchen;
+          document.getElementById("t-rem").textContent = t.rem;
+          document.getElementById("t-ratio").textContent = t.ratio;
+          document.getElementById("t-vat").textContent = t.vat;
+          document.getElementById("t-pass").textContent = t.pass;
+          document.getElementById("t-words").textContent = t.words;
+
+          btnDe.classList.toggle("active", lang === "de");
+          btnEn.classList.toggle("active", lang === "en");
+          setStorage("masswerk-lang", lang);
+        }
+
+        btnDe.addEventListener("click", function () {
+          setLang("de");
+        });
+        btnEn.addEventListener("click", function () {
+          setLang("en");
+        });
+
+        const browserLang =
+          navigator.language && navigator.language.toLowerCase().startsWith("en") ? "en" : "de";
+        const initialLang = getStorage("masswerk-lang") || browserLang;
+        setLang(initialLang);
+      })();
+    </script>
+  </body>
+</html>
