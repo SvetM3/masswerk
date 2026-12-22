@@ -1,25 +1,12 @@
-# Legal pages (DE & EN)
 /impressum /index.html 200
 /imprint /index.html 200
 /datenschutz /index.html 200
 /datenschutzerklaerung /index.html 200
-/datenschutzerklärung /index.html 200
 /privacy /index.html 200
 /privacy-policy /index.html 200
-
-# Tools (DE & EN slugs)
 /kitchen-calculator /index.html 200
-/kuechen-rechner /index.html 200
-/küchen-rechner /index.html 200
 /px-to-rem /index.html 200
-/pixel-in-rem /index.html 200
 /aspect-ratio /index.html 200
-/seitenverhaeltnis /index.html 200
-/seitenverhältnis /index.html 200
 /percentage-vat /index.html 200
-/prozent-mwst /index.html 200
 /password-generator /index.html 200
-/passwort-generator /index.html 200
 /word-counter /index.html 200
-/wortzaehler /index.html 200
-/wortzähler /index.html 200
