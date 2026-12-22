@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import TabNav from "@/components/TabNav";
 import KitchenConverter from "@/components/tools/KitchenConverter";
 import PixelRemConverter from "@/components/tools/PixelRemConverter";
@@ -10,6 +10,8 @@ import WordCounter from "@/components/tools/WordCounter";
 import SecretSanctuary from "@/components/SecretSanctuary";
 import { useARG } from "../lib/ARGContext";
 import { useI18n } from "@/lib/i18n";
+
+const SITE_ORIGIN = "https://masswerktools.com";
 
 const TAB_ROUTES = {
   kueche: "/kitchen-calculator",
@@ -763,15 +765,34 @@ export default function Home({ initialTab = "kueche" }) {
 
   const currentMeta = TAB_META[tab]?.[lang] || TAB_META.kueche[lang];
   const currentArticle = TOOL_ARTICLES[tab]?.[lang] || TOOL_ARTICLES.kueche[lang];
+  const canonicalUrl = `${SITE_ORIGIN}${TAB_ROUTES[tab] || "/"}`;
 
   useEffect(() => {
     document.title = currentMeta.title;
 
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute("content", currentMeta.desc);
+    const upsertMeta = (selector, attrName, attrValue, content) => {
+      let el = document.querySelector(selector);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attrName, attrValue);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+
+    upsertMeta('meta[name="description"]', "name", "description", currentMeta.desc);
+    upsertMeta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
+    upsertMeta('meta[property="og:title"]', "property", "og:title", currentMeta.title);
+    upsertMeta('meta[property="og:description"]', "property", "og:description", currentMeta.desc);
+
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement("link");
+      canonicalLink.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalLink);
     }
-  }, [currentMeta]);
+    canonicalLink.setAttribute("href", canonicalUrl);
+  }, [currentMeta, canonicalUrl]);
 
   const activeFaqSchema = {
     "@context": "https://schema.org",
@@ -923,12 +944,12 @@ export default function Home({ initialTab = "kueche" }) {
         <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TOOL_DIRECTORY.map((item) => {
             const active = item.key === tab;
+            const to = TAB_ROUTES[item.key] || "/";
             return (
-              <button
+              <Link
                 key={item.key}
-                type="button"
-                onClick={() => handleTabChange(item.key)}
-                className={`rounded-xl border p-3.5 text-left transition ${
+                to={to}
+                className={`block rounded-xl border p-3.5 text-left transition ${
                   active
                     ? "border-foreground/40 bg-secondary/40"
                     : "border-border/70 bg-secondary/10 hover:bg-secondary/25"
@@ -940,7 +961,7 @@ export default function Home({ initialTab = "kueche" }) {
                 <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
                   {isDe ? item.deDesc : item.enDesc}
                 </p>
-              </button>
+              </Link>
             );
           })}
         </div>
